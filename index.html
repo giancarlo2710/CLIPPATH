@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Figura Compacta Animada</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:white;
+    overflow:hidden;
+}
+
+/* CONTENEDOR */
+.contenedor{
+    width:450px;
+    height:630px;
+    background:greenyellow;
+    border:5px solid grey;
+    position:relative;
+    box-shadow:8px 8px 10px rgba(0,0,0,0.2);
+    overflow:hidden;
+
+    /* ANIMACIÓN GENERAL */
+    animation: mover 4s ease-in-out infinite;
+}
+
+/* CABELLO */
+.cabello{
+    width:120px;
+    height:120px;
+    position:absolute;
+    top:50px;
+    left:150px;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    background-color:brown;
+
+    animation: cabelloAnim 2s infinite alternate;
+}
+
+/* CABEZA */
+.cabeza{
+    width:120px;
+    height:120px;
+    position:absolute;
+    top:160px;
+    left:150px;
+    clip-path: circle(50% at 50% 50%);
+    background-color:green;
+    
+
+
+    animation: cabezaAnim 2s infinite alternate;
+}
+
+/* CUERPO */
+.cuerpo{
+    width:130px;
+    height:260px;
+    position:absolute;
+    top:275px;
+    left:145px;
+    clip-path: polygon(30% 0%, 70% 0%, 100% 100%, 0% 100%);
+    background-color:aqua;
+
+    animation: cuerpoAnim 2s infinite alternate;
+}
+
+/* BRAZO */
+.brazo{
+    width:290px;
+    height:50px;
+    position:absolute;
+    top:345px;
+    left:42px;
+    clip-path: polygon(10% 0%, 90% 0%, 100% 50%, 90% 100%, 10% 100%, 0% 50%);
+    background-color:black;
+
+    transform-origin:center;
+    animation: brazoAnim 1.5s infinite ease-in-out;
+}
+
+/* PIES */
+.pie1{
+    width:120px;
+    height:60px;
+    border-radius:50%;
+    position:absolute;
+    top:525px;
+    left:65px;
+    background-color:orangered;
+
+    animation: pie1Anim 1s infinite alternate;
+}
+
+.pie2{
+    width:120px;
+    height:60px;
+    border-radius:50%;
+    position:absolute;
+    top:525px;
+    left:180px;
+    background-color:orangered;
+
+    animation: pie2Anim 1s infinite alternate;
+}
+
+/* CONO */
+.cono{
+    width:65px;
+    height:120px;
+    position:absolute;
+    top:315px;
+    left:305px;
+    clip-path: polygon(50% 100%, 0% 0%, 100% 0%);
+    background-color:blue;
+    z-index:30;
+
+    animation: conoAnim 2s infinite ease-in-out;
+}
+
+/* PALO */
+.palo{
+    width:20px;
+    height:100px;
+    background-color:green;
+    position:absolute;
+    top:250px;
+    left:50px;
+
+    animation: paloAnim 2s infinite alternate;
+}
+
+/* BOLA AMARILLA */
+.bola0{
+    width:100px;
+    height:100px;
+    clip-path: circle(50% at 50% 50%);
+    background-color:yellow;
+    position:absolute;
+    z-index:30;
+    top:150px;
+    left:15px;
+
+    animation: solAnim 3s infinite linear;
+}
+
+/* TEXTURA DEL CONO */
+.cono::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:
+    repeating-linear-gradient(
+        -45deg,
+        transparent 0px,
+        transparent 8px,
+        rgba(255,255,255,0.5) 8px,
+        rgba(255,255,255,0.5) 10px
+    );
+}
+
+/* HELADOS */
+.bola1{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    position:absolute;
+    top:255px;
+    left:280px;
+    background-image:url('https://images.unsplash.com/photo-1563805042-7684c019e1cb');
+    background-size:cover;
+    background-position:center;
+    z-index:10;
+
+    animation: helado1 2s infinite alternate;
+}
+
+.bola2{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    position:absolute;
+    top:235px;
+    left:320px;
+    background-image:url('https://images.unsplash.com/photo-1570197788417-0e82375c9371');
+    background-size:cover;
+    background-position:center;
+    z-index:10;
+
+    animation: helado2 2s infinite alternate;
+}
+
+.bola3{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    position:absolute;
+    top:275px;
+    left:330px;
+    background-image:url('https://images.unsplash.com/photo-1514849302-984523450cf4');
+    background-size:cover;
+    background-position:center;
+    z-index:10;
+
+    animation: helado3 2s infinite alternate;
+}
+
+/* ========================= */
+/* ANIMACIONES */
+/* ========================= */
+
+@keyframes mover{
+    0%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+@keyframes brazoAnim{
+    0%{
+        transform:rotate(0deg);
+    }
+    50%{
+        transform:rotate(5deg);
+    }
+    100%{
+        transform:rotate(-5deg);
+    }
+}
+
+@keyframes cabezaAnim{
+    0%{
+        transform:translateY(0px);
+    }
+    100%{
+        transform:translateY(-5px);
+    }
+}
+
+@keyframes cuerpoAnim{
+    0%{
+        transform:scale(1);
+    }
+    100%{
+        transform:scale(1.02);
+    }
+}
+
+@keyframes cabelloAnim{
+    0%{
+        transform:rotate(0deg);
+    }
+    100%{
+        transform:rotate(3deg);
+    }
+}
+
+@keyframes pie1Anim{
+    0%{
+        transform:translateX(0px);
+    }
+    100%{
+        transform:translateX(-5px);
+    }
+}
+
+@keyframes pie2Anim{
+    0%{
+        transform:translateX(0px);
+    }
+    100%{
+        transform:translateX(5px);
+    }
+}
+
+@keyframes conoAnim{
+    0%{
+        transform:rotate(0deg);
+    }
+    50%{
+        transform:rotate(4deg);
+    }
+    100%{
+        transform:rotate(-4deg);
+    }
+}
+
+@keyframes paloAnim{
+    0%{
+        transform:scaleY(1);
+    }
+    100%{
+        transform:scaleY(1.1);
+    }
+}
+
+@keyframes solAnim{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+@keyframes helado1{
+    0%{
+        transform:translateY(0px);
+    }
+    100%{
+        transform:translateY(-8px);
+    }
+}
+
+@keyframes helado2{
+    0%{
+        transform:translateY(0px);
+    }
+    100%{
+        transform:translateY(-12px);
+    }
+}
+
+@keyframes helado3{
+    0%{
+        transform:translateY(0px);
+    }
+    100%{
+        transform:translateY(-6px);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="cabello"></div>
+
+    <div class="cabeza"></div>
+
+    <div class="cuerpo"></div>
+
+    <div class="brazo"></div>
+
+    <div class="pie1"></div>
+    <div class="pie2"></div>
+
+    <div class="cono"></div>
+
+    <div class="palo"></div>
+
+    <div class="bola0"></div>
+
+    <div class="bola1"></div>
+    <div class="bola2"></div>
+    <div class="bola3"></div>
+
+</div>
+
+</body>
+</html>
